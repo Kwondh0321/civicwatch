@@ -8,7 +8,7 @@ import io
 import json
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse, urlunparse
@@ -118,7 +118,7 @@ def _snapshot(source: dict[str, Any], timeout: float = 20.0) -> dict[str, Any]:
     return {
         "source_id": source["id"],
         "url": source.get("_report_url", source["url"]),
-        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "captured_at": datetime.now(UTC).isoformat(),
         "sha256": hashlib.sha256(body).hexdigest(),
         "size_bytes": len(body),
         "content_type": content_type,
