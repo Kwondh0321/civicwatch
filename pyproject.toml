@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civicwatch"
+version = "0.1.0"
+description = "Monitor public datasets and APIs for schema, content, and availability changes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kwondh0321" }]
+dependencies = ["PyYAML>=6.0,<7"]
+keywords = ["open-data", "civic-tech", "monitoring", "schema", "github-actions"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+civicwatch = "civicwatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
