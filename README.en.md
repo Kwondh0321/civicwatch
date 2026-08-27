@@ -1,6 +1,6 @@
 # CivicWatch
 
-[한국어](README.md) | English
+[한국어](README.md) | English | [Changelog / 변경 기록](CHANGELOG.md)
 
 CivicWatch monitors public datasets and API responses for content and structural changes. It distinguishes removed JSON paths, changed JSON types, removed CSV columns, compatible additions, and content-only changes.
 

@@ -1,6 +1,6 @@
 # CivicWatch
 
-한국어 | [English](README.en.md)
+한국어 | [English](README.en.md) | [변경 기록 / Changelog](CHANGELOG.md)
 
 CivicWatch는 공공데이터와 API의 응답, 내용, 구조 변경을 감시합니다. JSON 필드 삭제·자료형 변경, CSV 열 삭제, 호환 가능한 추가 항목을 구분해 검토 가능한 보고서를 만듭니다.
 
