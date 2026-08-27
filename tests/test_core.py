@@ -4,7 +4,12 @@ import unittest
 from pathlib import Path
 
 from civicwatch.cli import main
-from civicwatch.core import check_registry, create_snapshots, diff_snapshots, load_registry
+from civicwatch.core import (
+    check_registry,
+    create_snapshots,
+    diff_snapshots,
+    load_registry,
+)
 
 
 class CivicWatchTests(unittest.TestCase):
@@ -42,7 +47,9 @@ class CivicWatchTests(unittest.TestCase):
             state = root / "snapshots"
             create_snapshots(sources, state)
             self.assertFalse(check_registry(sources, state)[0]["changed"])
-            data.write_text(json.dumps({"id": "1", "district": "Jongno"}), encoding="utf-8")
+            data.write_text(
+                json.dumps({"id": "1", "district": "Jongno"}), encoding="utf-8"
+            )
             report = check_registry(sources, state)[0]
             self.assertTrue(report["changed"])
             self.assertTrue(report["breaking"])
@@ -53,10 +60,45 @@ class CivicWatchTests(unittest.TestCase):
             data = root / "data.csv"
             data.write_text("id,name\n1,a\n", encoding="utf-8")
             registry = root / "sources.yml"
-            registry.write_text(f"sources:\n  - id: sample\n    url: {data.as_uri()}\n", encoding="utf-8")
-            self.assertEqual(1, main(["check", str(registry), "--state-dir", str(root / "missing")]))
+            registry.write_text(
+                f"sources:\n  - id: sample\n    url: {data.as_uri()}\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                1, main(["check", str(registry), "--state-dir", str(root / "missing")])
+            )
+
+    def test_resolves_relative_files_and_reports_collection_errors(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = root / "data.json"
+            data.write_text('{"id": 1}', encoding="utf-8")
+            registry = root / "sources.yml"
+            registry.write_text(
+                "sources:\n  - id: local\n    url: data.json\n", encoding="utf-8"
+            )
+            sources = load_registry(registry)
+            self.assertEqual(data.resolve().as_uri(), sources[0]["url"])
+            state = root / "state"
+            create_snapshots(sources, state)
+            data.unlink()
+            self.assertEqual(
+                2, main(["check", str(registry), "--state-dir", str(state)])
+            )
+
+    def test_snapshot_does_not_persist_url_queries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = root / "data.json"
+            data.write_text('{"id": 1}', encoding="utf-8")
+            registry = root / "sources.yml"
+            registry.write_text(
+                f"sources:\n  - id: local\n    url: '{data.as_uri()}?token=secret'\n",
+                encoding="utf-8",
+            )
+            snapshot = create_snapshots(load_registry(registry), root / "state")[0]
+            self.assertNotIn("token=secret", snapshot["url"])
 
 
 if __name__ == "__main__":
     unittest.main()
-

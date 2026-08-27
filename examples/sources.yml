@@ -1,7 +1,6 @@
 sources:
   - id: sample-city-api
-    url: https://example.org/open-data/cities.json
+    url: sample-cities.json
     format: json
     license: CC-BY-4.0
     owner: Example City Open Data Team
-

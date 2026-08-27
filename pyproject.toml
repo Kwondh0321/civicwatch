@@ -18,9 +18,16 @@ classifiers = [
   "Topic :: Internet :: WWW/HTTP",
 ]
 
+[project.optional-dependencies]
+dev = ["ruff==0.16.4"]
+
+[project.urls]
+Homepage = "https://github.com/Kwondh0321/civicwatch"
+Repository = "https://github.com/Kwondh0321/civicwatch.git"
+Issues = "https://github.com/Kwondh0321/civicwatch/issues"
+
 [project.scripts]
 civicwatch = "civicwatch.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
