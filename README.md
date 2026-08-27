@@ -1,10 +1,8 @@
 # CivicWatch
 
-CivicWatch monitors public datasets and APIs for availability, content, and structural changes. It stores reviewable JSON baselines and classifies removed fields, changed JSON types, removed CSV columns, and compatible additions.
+CivicWatch는 공공데이터와 API의 응답, 내용, 구조 변경을 감시합니다. JSON 필드 삭제·자료형 변경, CSV 열 삭제, 호환 가능한 추가 항목을 구분해 검토 가능한 보고서를 만듭니다.
 
-It is designed for open-data maintainers, civic technologists, journalists, and downstream users who need an auditable answer to “what changed?”
-
-## Install and run
+## 설치 및 사용
 
 ```bash
 python -m pip install -e .
@@ -13,9 +11,9 @@ civicwatch snapshot sources.yml --state-dir snapshots
 civicwatch check sources.yml --state-dir snapshots --report report.json
 ```
 
-Exit code `1` means a source changed or a baseline is missing. Exit code `2` means the registry or fetch failed. Pass `--update` only after reviewing a change and deciding to accept the current response as the new baseline.
+종료 코드 1은 변경 또는 기준 스냅샷 누락, 2는 설정·수집 오류를 뜻합니다. 변경을 검토한 뒤 새 기준으로 승인할 때만 `--update`를 사용하세요.
 
-## Registry
+## 설정 예시
 
 ```yaml
 sources:
@@ -26,19 +24,16 @@ sources:
     owner: Example Open Data Team
 ```
 
-Supported formats are JSON, CSV, TSV, and text. `auto` detection is the default. Downloads are capped at 20 MiB.
+JSON, CSV, TSV, 텍스트를 지원하며 다운로드는 20MiB로 제한합니다. `examples/watch.yml`에는 최소 권한의 예약 실행 예제가 있습니다.
 
-## GitHub Actions
-
-`examples/watch.yml` shows a least-privilege scheduled workflow. A production workflow can turn exit code `1` and `civicwatch-report.json` into a deduplicated GitHub Issue using an issue-creation action of your choice.
-
-## Development
+## 개발
 
 ```bash
 python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-## License
+## 라이선스
 
 MIT
+

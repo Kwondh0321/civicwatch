@@ -11,7 +11,7 @@ from .core import check_registry, create_snapshots, load_registry
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Watch public data sources for structural changes.")
+    parser = argparse.ArgumentParser(description="공공데이터 출처의 구조와 내용 변경을 감시합니다.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     for command in ("snapshot", "check"):
         child = subparsers.add_parser(command)
@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         sources = load_registry(args.registry)
         if args.command == "snapshot":
             snapshots = create_snapshots(sources, args.state_dir, args.timeout)
-            print(f"Created {len(snapshots)} snapshot(s) in {args.state_dir}")
+            print(f"{args.state_dir}에 기준 스냅샷 {len(snapshots)}개를 생성했습니다.")
             return 0
         reports = check_registry(sources, args.state_dir, args.timeout, args.update)
     except (OSError, ValueError) as error:
@@ -47,4 +47,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
